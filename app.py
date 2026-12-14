@@ -200,6 +200,8 @@ def uploaded_file(filename):
 def too_large(_):
     return jsonify({"error": "Upload is too large. Maximum photo size is 5 MB."}), 413
 
+# Initialize database when Gunicorn starts the application
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)
