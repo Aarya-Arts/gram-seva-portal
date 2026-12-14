@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#145c3a">
+  <title>Gram Seva — Panchayat Grievance Portal</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">GS</div><div><strong>GRAM SEVA</strong><small>Digital Panchayat Grievance Portal</small></div></div>
+  <span class="tag">Citizen services</span>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">A BETTER WAY TO BE HEARD <span class="sparkle">✦</span></p>
+      <h1>Your village.<br><em>Your voice.</em> Your say.</h1>
+      <p>Got an issue around your village? Tell us about it, follow the updates, and stay in the loop.</p>
+      <div class="hero-points"><span>✓ Easy to report</span><span>✓ Simple to track</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun-disc"></div><div class="art-leaf leaf-one">✳</div><div class="art-leaf leaf-two">✿</div>
+      <div class="mini-note"><span class="note-icon">☀</span><div><strong>Small issue?</strong><small>Big change starts here.</small></div></div>
+      <div class="floating-chip">✦ &nbsp; Your voice matters</div>
+    </div>
+  </section>
+  <nav class="tabs" aria-label="Portal sections">
+    <button class="tab active" data-view="submit">Submit complaint</button>
+    <button class="tab" data-view="track">Track complaint</button>
+    <button class="tab" data-view="admin">Official login</button>
+  </nav>
+
+  <section id="submit" class="panel view">
+    <div class="section-head"><div><p class="eyebrow">LET’S GET IT SORTED</p><h2>Register a grievance</h2><p class="section-sub">A few details are all we need to get started.</p></div><span class="step">✦ &nbsp; Citizen services</span></div>
+    <form id="complaintForm">
+      <div class="grid">
+        <label>Complaint category <b>*</b>
+          <select name="category" required>
+            <option value="">Choose a category</option><option>Water supply</option><option>Roads and drainage</option>
+            <option>Streetlights</option><option>Sanitation and waste</option><option>Certificates and documents</option>
+            <option>Panchayat funds and schemes</option><option>Other</option>
+          </select>
+        </label>
+        <label>Preferred language
+          <select name="language" id="language"><option>ಕನ್ನಡ (Kannada)</option><option>हिंदी (Hindi)</option><option>English</option><option>తెలుగు (Telugu)</option><option>தமிழ் (Tamil)</option><option>मराठी (Marathi)</option></select>
+        </label>
+        <label>Village name <b>*</b><input name="village" required placeholder="Enter village name"></label>
+        <label>Ward number <b>*</b><input name="ward" required placeholder="e.g. 04"></label>
+        <label>Your name <b>*</b><input name="citizen_name" required autocomplete="name" placeholder="Full name"></label>
+        <label>Mobile number <b>*</b><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></label>
+      </div>
+      <label>Describe the problem <b>*</b><textarea name="description" required rows="5" placeholder="What happened? Where is the issue? How long has it existed?"></textarea></label>
+      <div class="upload-row">
+        <label class="file-label">Attach a photo (optional)<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
+        <small>PNG, JPG or WEBP · Maximum 5 MB</small>
+      </div>
+      <div class="voice-box">
+        <div><strong>Prefer speaking?</strong><small>Use voice typing in a supported browser and select your language above.</small></div>
+        <button type="button" id="voiceBtn" class="btn btn-light">🎙 Start voice typing</button>
+      </div>
+      <p id="formError" class="error" role="alert"></p>
+      <button class="btn btn-primary full" type="submit">Submit grievance <span>→</span></button>
+      <p class="fine">Your details are used by authorized Panchayat staff to process this grievance. Do not include passwords or sensitive personal information.</p>
+    </form>
+    <div id="submitted" class="success-card hidden" aria-live="polite"></div>
+  </section>
+
+  <section id="track" class="panel view hidden">
+    <p class="eyebrow">GOOD THINGS TAKE FOLLOW-UP</p><h2>Track your complaint</h2>
+    <p class="muted">Enter the tracking ID from your acknowledgement.</p>
+    <form id="trackForm" class="track-form"><input id="trackingInput" required placeholder="e.g. GP-2026-00001" aria-label="Tracking ID"><button class="btn btn-primary">Track</button></form>
+    <div id="trackingResult" class="result-slot"></div>
+  </section>
+
+  <section id="admin" class="panel view hidden">
+    <p class="eyebrow">THE PEOPLE MAKING IT HAPPEN</p><h2>Administration dashboard</h2>
+    <div id="loginPanel">
+      <p class="muted">Sign in as a PDO, Panchayat Secretary, or authorized official.</p>
+      <form id="loginForm" class="login-form">
+        <label>Username<input name="username" required autocomplete="username"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <p id="loginError" class="error"></p><button class="btn btn-primary full">Sign in securely</button>
+      </form>
+      <p class="fine">Use the admin credentials configured by the portal owner.</p>
+    </div>
+    <div id="dashboard" class="hidden">
+      <div class="dash-top"><div><span class="muted">Signed in as</span><strong id="adminName"></strong></div><button id="logoutBtn" class="btn btn-light">Sign out</button></div>
+      <div id="stats" class="stats"></div>
+      <div class="filter-row"><label>Filter <select id="statusFilter"><option>All</option><option>Submitted</option><option>Under Review</option><option>Assigned</option><option>In Progress</option><option>Resolved</option><option>Rejected</option><option>Escalated</option></select></label><button id="refreshBtn" class="btn btn-light">↻ Refresh</button></div>
+      <div id="complaintList" class="complaint-list"></div>
+    </div>
+  </section>
+  <footer><strong>GRAM SEVA</strong><span>Digital governance for every village.</span><span>For emergencies, contact the appropriate local authority directly.</span></footer>
+</main>
+<script src="/static/app.js"></script>
+</body></html>
